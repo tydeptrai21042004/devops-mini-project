@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevOps Mini Project</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <p class="badge">DevOps Mini Project</p>
+          <h1 id="app-name">Task Manager</h1>
+          <p class="muted">
+            Full-stack sample app with Frontend + Backend + SQLite + Docker Compose.
+          </p>
+        </div>
+        <nav class="nav">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+          <a href="/health" target="_blank" rel="noreferrer">Health Check</a>
+        </nav>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2>Add New Task</h2>
+          <form id="task-form" class="form">
+            <label>
+              Title
+              <input id="title" name="title" type="text" placeholder="Enter task title" required />
+            </label>
+
+            <label>
+              Description
+              <textarea id="description" name="description" placeholder="Enter task description"></textarea>
+            </label>
+
+            <button type="submit">Create Task</button>
+          </form>
+          <p id="form-message" class="message"></p>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>Task List</h2>
+            <button id="refresh-btn" class="secondary">Refresh</button>
+          </div>
+          <div id="loading" class="muted">Loading tasks...</div>
+          <div id="task-list" class="task-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/config.js"></script>
+    <script src="/main.js"></script>
+  </body>
+</html>

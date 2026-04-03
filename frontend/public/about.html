@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="container narrow">
+      <header class="header">
+        <div>
+          <p class="badge">Student Information</p>
+          <h1>About</h1>
+          <p class="muted">This page satisfies the assignment requirement for the personal information route.</p>
+        </div>
+        <nav class="nav">
+          <a href="/">Home</a>
+          <a href="/about">About</a>
+        </nav>
+      </header>
+
+      <section class="card info-card">
+        <h2 id="about-app-name">Application</h2>
+        <div class="info-row">
+          <span>Full name</span>
+          <strong id="student-name">Your Full Name</strong>
+        </div>
+        <div class="info-row">
+          <span>Student ID</span>
+          <strong id="student-id">Your Student ID</strong>
+        </div>
+        <div class="info-row">
+          <span>Class</span>
+          <strong id="student-class">Your Class</strong>
+        </div>
+      </section>
+    </div>
+
+    <script src="/config.js"></script>
+    <script>
+      const config = window.APP_CONFIG || {};
+      document.getElementById("about-app-name").textContent = config.APP_NAME || "DevOps Mini Project";
+      document.getElementById("student-name").textContent = config.STUDENT_NAME || "Your Full Name";
+      document.getElementById("student-id").textContent = config.STUDENT_ID || "Your Student ID";
+      document.getElementById("student-class").textContent = config.STUDENT_CLASS || "Your Class";
+    </script>
+  </body>
+</html>

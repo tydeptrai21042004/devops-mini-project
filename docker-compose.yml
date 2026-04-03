@@ -1,0 +1,33 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: devops_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PORT: ${PORT}
+      APP_NAME: ${APP_NAME}
+      SQLITE_PATH: ${SQLITE_PATH}
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "${PORT}:${PORT}"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: devops_frontend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_NAME: ${APP_NAME}
+      STUDENT_NAME: ${STUDENT_NAME}
+      STUDENT_ID: ${STUDENT_ID}
+      STUDENT_CLASS: ${STUDENT_CLASS}
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT}:80"
